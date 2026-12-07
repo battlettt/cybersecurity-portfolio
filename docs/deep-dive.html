@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Portfolio Case Files</title>
-<meta name="description" content="Fourteen security projects by Marcel Slowly: what each one does, how it works, the evidence it produced, and where it stops.">
+<meta name="description" content="17 security projects by Marcel Slowly: what each one does, how it works, the evidence it produced, and where it stops.">
 <link rel="canonical" href="https://battlettt.github.io/cybersecurity-portfolio/deep-dive.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Portfolio Case Files">
-<meta property="og:description" content="Fourteen security projects by Marcel Slowly: what each one does, how it works, the evidence it produced, and where it stops.">
+<meta property="og:description" content="17 security projects by Marcel Slowly: what each one does, how it works, the evidence it produced, and where it stops.">
 <meta property="og:url" content="https://battlettt.github.io/cybersecurity-portfolio/deep-dive.html">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
@@ -300,6 +300,9 @@
       <a href="#authlog" data-target="authlog"><span class="n">al</span><span>AuthLog Sentinel</span><span class="st">ok</span></a>
       <a href="#phishlens" data-target="phishlens"><span class="n">pl</span><span>PhishLens</span><span class="st">ok</span></a>
       <a href="#pluginwarden" data-target="pluginwarden"><span class="n">pw</span><span>Plugin Warden</span><span class="st">ok</span></a>
+      <a href="#emcon" data-target="emcon"><span class="n">em</span><span>EMCON Mirror</span><span class="st part">part</span></a>
+      <a href="#mapletrace" data-target="mapletrace"><span class="n">mt</span><span>Maple Trace</span><span class="st part">part</span></a>
+      <a href="#cagemcp" data-target="cagemcp"><span class="n">cm</span><span>CageMCP</span><span class="st">ok</span></a>
     </div>
     <div class="rail-group">
       <p>cybersecurity-portfolio</p>
@@ -323,15 +326,15 @@
     <header class="intro" id="overview">
       <p class="prompt" aria-hidden="true"><b>battlettt@portfolio</b>:~$ cat ./security/case-files --all</p>
       <h1 id="title">Case Files</h1>
-      <p class="lede">Fourteen security projects and the mechanism behind each one. Every detection, fix and benchmark below was run, and the output shown is what it printed.</p>
+      <p class="lede">Seventeen security projects and the mechanism behind each one. Every detection, fix and benchmark below was run, and the output shown is what it printed.</p>
       <p>Each case covers what the project is, how it works, the evidence it produced, and the judgment calls to be ready to defend in an interview.</p>
       <dl class="ledger">
-        <div><dt>cases across 6 repos</dt><dd>14</dd></div>
-        <div><dt>run in full, output captured</dt><dd>10</dd></div>
-        <div><dt>tests passing in 7 tools</dt><dd>520</dd></div>
+        <div><dt>cases across 9 repos</dt><dd>17</dd></div>
+        <div><dt>run in full, output captured</dt><dd>11</dd></div>
+        <div><dt>tests passing in 10 tools</dt><dd>578</dd></div>
         <div><dt>live SIEM dashboard</dt><dd>1</dd></div>
       </dl>
-      <p class="sync"><span><b>[sync]</b> matches the Security chapter of <a href="https://battlettt.github.io/#security">battlettt.github.io</a></span><span>6 of 6 entries</span><span>checked 2026-11-15</span></p>
+      <p class="sync"><span><b>[sync]</b> matches the Security chapter of <a href="https://battlettt.github.io/#security">battlettt.github.io</a></span><span>9 of 9 entries</span><span>checked 2026-12-07</span></p>
     </header>
 
     <section class="index" aria-labelledby="ix-h">
@@ -343,6 +346,9 @@
         <a class="ix-row" href="#authlog"><span class="n">al</span><span class="t">AuthLog Sentinel</span><span class="l">Detection</span><span class="m">SSH auth-log analyzer that ranks brute-force and credential-stuffing IPs, read-only by design</span></a>
         <a class="ix-row" href="#phishlens"><span class="n">pl</span><span class="t">PhishLens</span><span class="l">Email</span><span class="m">Pasted headers and links to a plain-English verdict: SPF, DKIM and DMARC alignment, spoofing, URL tricks, no network</span></a>
         <a class="ix-row" href="#pluginwarden"><span class="n">pw</span><span class="t">Plugin Warden</span><span class="l">Supply chain</span><span class="m">Audits a Claude Code plugin repo before install: 131 checks in 18 threat categories, a fixed-weight score and a read-only agent that confirms or dismisses each finding, plus a team policy gate for CI and a public registry of 63 tracked repositories</span></a>
+        <a class="ix-row" href="#emcon"><span class="n">em</span><span class="t">EMCON Mirror</span><span class="l">RF OPSEC</span><span class="m">Receive-only RTL-SDR audit of what a command post radiates, how far it can be detected, and what turning things down would buy</span></a>
+        <a class="ix-row" href="#mapletrace"><span class="n">mt</span><span class="t">Maple Trace</span><span class="l">Provenance</span><span class="m">NFC tags that sign every read plus a signed custody chain: 100% of simulated attacks caught against 6.7% for a UID allow-list</span></a>
+        <a class="ix-row" href="#cagemcp"><span class="n">cm</span><span class="t">CageMCP</span><span class="l">Agent runtime</span><span class="m">Seatbelt sandbox and JSON-RPC firewall for MCP servers: rug-pull detection, poisoned metadata, secret egress, hash-chained replay</span></a>
       </div>
       <div class="ix-group">
         <p>cybersecurity-portfolio: nine projects, one repo</p>
@@ -848,6 +854,244 @@ RANK  IP                     SCORE  FAILS  USERS
             <b class="lbl">! limitation</b>
             <p>Static analysis reads code without running it, so behavior assembled at run time (downloaded code, values from a server, heavy obfuscation) may only show up as "makes network calls" or "decodes and runs data". The agent works within a budget, and the report says when it stopped early. Precautions have real limits too: permission rules and the sandbox do not cover hooks, MCP servers, LSP servers, monitors or status lines, so for those the only complete control is not enabling the plugin. A clean report means the checks that ran found nothing, not that the plugin is safe.</p>
             <p>The registry is early. The site is live, but at the last check only one entry (obra/superpowers) had a completed agent review, and the paid review plans and four pilot services on its pricing and services pages have no customers yet. The coverage page lists ten kinds of attack a static scanner cannot catch, including commands assembled from pieces and code fetched at run time.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== EMCON MIRROR ===================== -->
+      <article class="case" id="emcon">
+        <div class="case-head">
+          <div class="case-id">
+            <p class="path"><a href="https://github.com/battlettt/emcon-mirror"><b>battlettt</b>/emcon-mirror</a></p>
+            <h2>EMCON Mirror</h2>
+            <p class="lane">RF emissions OPSEC. Python analyzer and web app, receive-only.</p>
+            <div class="meta-row">
+              <span class="status part">[part] synthetic captures verified, receiver demo pending</span>
+              <ul class="tags"><li>Python</li><li>RTL-SDR</li><li>RF propagation</li><li>FastAPI</li></ul>
+            </div>
+          </div>
+          <aside class="report" aria-label="Scan report for EMCON Mirror">
+            <p class="report-h">scan report: emcon-mirror</p>
+            <ul>
+              <li><span class="k">false emitters in 200 captures</span><span class="lead"></span><span class="v">0</span></li>
+              <li><span class="k">median EIRP error, height known</span><span class="lead"></span><span class="v">1.3 dB</span></li>
+              <li><span class="k">demo post vs ground DF, after fixes</span><span class="lead"></span><span class="v">92 to 20</span></li>
+            </ul>
+            <ul class="go">
+              <li><a href="https://github.com/battlettt/emcon-mirror">source</a></li>
+              <li><a href="https://github.com/battlettt/emcon-mirror#measured-results">results</a></li>
+              <li><a href="https://github.com/battlettt/emcon-mirror/blob/main/HARDWARE_DEMO.md">receiver demo</a></li>
+            </ul>
+          </aside>
+        </div>
+        <figure class="resume">
+          <figcaption>Resume line</figcaption>
+          <p>Built EMCON Mirror, a receive-only Python tool that turns a $40 RTL-SDR's rtl_power sweeps into an emissions-security report for a command post: per-bin noise floors, hysteresis-based transmission detection, schedule detection, EIRP back-calculated from path loss, and detection-range estimates against a ground direction finder and a drone-borne receiver, with what-if sliders in a FastAPI and canvas web app; on 200 synthetic captures (1,013 emitters) it found every emitter 20 dB above the noise with no false emitters and recovered transmit power within 1.3 dB median.</p>
+          <button class="copy" type="button">Copy</button>
+        </figure>
+        <div class="prose">
+          <h3>What it is</h3>
+          <p>A self-audit for emission control. A unit places a cheap software radio a kilometre from its own command post, records half an hour of power sweeps, and gets back every emitter it heard: frequency, power, airtime, schedule, how far a ground direction finder or a drone-borne receiver could detect it, and what to change. It never transmits and never decodes content, only how much energy, where and when.</p>
+
+          <h3>How a capture becomes a report</h3>
+          <ul>
+            <li><strong>Noise floor.</strong> The 20th percentile over time for each frequency bin, smoothed per sweep range, so a busy channel does not raise its own floor.</li>
+            <li><strong>Channels and transmissions.</strong> Adjacent bins whose 99.5th-percentile excess clears 10 dB form a channel, split at dips. Within a channel, hysteresis (on above 6 dB, off below 3 dB) turns energy into discrete transmissions, with short gaps merged.</li>
+            <li><strong>Per emitter.</strong> Centre frequency, span, channel power, count, airtime, duty cycle, a constant-carrier flag, and a schedule flag when the gaps between exchanges vary by less than 25%.</li>
+            <li><strong>EIRP and reach.</strong> Transmit power is the measured channel power plus path loss over the known sensor distance. Ground threats use plane-earth propagation with a terrain allowance (default 20 dB); a drone at 500 m uses free space per ITU-R P.525. Threat sensitivity is thermal noise over the signal bandwidth plus noise figure and required SNR.</li>
+            <li><strong>Score.</strong> Reach is a logistic in the dB margin at the threat's standoff, exposure is 1 minus exp(-transmissions per hour / 4), and a regular schedule adds 15%. The post's score against each threat is the chance that at least one emitter gives it away. Phones, FRS/GMRS handhelds and ISM devices are flagged whatever their score.</li>
+          </ul>
+
+          <h3>Captured output</h3>
+          <div class="term">
+            <div class="term-tab">$ uv run emcon-mirror analyze demo.csv --distance 1000 --cal -91 (run 2026-12-07, trimmed)</div>
+            <pre><span class="t-bad">Detectability vs ground DF: 92 (Very high),  vs drone: 100 (Very high)</span>
+
+   41.1500 MHz  VHF combat net radio  EIRP 33 dBm  27 tx, 486 s on air  score 100
+<span class="t-dim">   - 36 transmissions an hour: each one is a chance for a bearing. Cut traffic.</span>
+   52.3750 MHz  VHF combat net radio  EIRP 37 dBm  12 tx, 162 s on air  score 100
+<span class="t-warn">   - Transmits on a schedule (every 4.9 min, timing varies 3 %).</span>
+  462.6250 MHz  UHF land mobile (FRS/GMRS, PMR)  EIRP 27 dBm  score 99
+<span class="t-warn">   - Commercial UHF handhelds (FRS/GMRS-type): confirm they are authorised, or remove.</span>
+  781.9688 MHz  LTE 700 MHz  EIRP 17 dBm  15 tx, 132 s on air  score 42
+<span class="t-warn">   - Cell phones transmitting: phones off or in Faraday bags.</span></pre>
+          </div>
+          <p class="dim">The demo is a simulated battalion command post heard from 1 km for 45 minutes. All six emitters were found, and the 5-minute net check-in and the 10-minute automatic position report were both flagged as schedules.</p>
+
+          <h3>Measured results</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>SNR in a 50 kHz bin</th><th>emitters</th><th>found</th></tr></thead>
+              <tbody>
+                <tr><td>20 dB and up</td><td>397</td><td>100%</td></tr>
+                <tr><td>10 to 20 dB</td><td>196</td><td>91.8%</td></tr>
+                <tr><td>5 to 10 dB</td><td>98</td><td>17.3%</td></tr>
+                <tr><td>under 5 dB</td><td>322</td><td>0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Across 200 synthetic captures there were no false emitters. Centre frequency landed within 7.4 kHz (median), EIRP within 1.3 dB when antenna height is known (3.5 dB across heights from 1.5 to 6 m), and 99.1% of "on a schedule" calls were right with 79.4% of scheduled emitters caught. Airtime runs 16% high because a 2-second sweep rounds each transmission up.</p>
+          <p>On the demo post, cutting power 10 dB, halving traffic, switching off phones and consumer radios and varying report times takes the ground score from 92 to 20. The drone score stays at 100 until traffic is cut by 90% (93). The suite has 18 tests and passed again on 2026-12-07 for this page.</p>
+
+          <div class="note">
+            <b class="lbl">&gt; talking point</b>
+            <p>The what-if result is the finding to lead with: power and siting beat ground receivers, and only silence beats an airborne one. That is a doctrine argument made with numbers a unit can check on its own post, using a $40 receiver.</p>
+          </div>
+          <div class="note limit">
+            <b class="lbl">! limitation</b>
+            <p>The accuracy figures come from simulated rtl_power output, not recordings of real posts; the walkie-talkie receiver demo is written but is the next test. Propagation is smooth earth with a flat terrain allowance, so real hills and forest shift ranges a lot. Absolute EIRP needs a calibration offset from a known source, hopping and spread-spectrum radios may show as weak channels or none, and handhelds at 1.5 m read about 6 dB low when antenna height is set to 3 m.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== MAPLE TRACE ===================== -->
+      <article class="case" id="mapletrace">
+        <div class="case-head">
+          <div class="case-id">
+            <p class="path"><a href="https://github.com/battlettt/maple-trace"><b>battlettt</b>/maple-trace</a></p>
+            <h2>Maple Trace</h2>
+            <p class="lane">Supply-chain provenance. Python reader station for Raspberry Pi, NFC.</p>
+            <div class="meta-row">
+              <span class="status part">[part] crypto verified, supply chain simulated</span>
+              <ul class="tags"><li>Python</li><li>NTAG 424 DNA</li><li>AES-CMAC</li><li>ECDSA P-256</li></ul>
+            </div>
+          </div>
+          <aside class="report" aria-label="Scan report for Maple Trace">
+            <p class="report-h">scan report: maple-trace</p>
+            <ul>
+              <li><span class="k">simulated attacks caught</span><span class="lead"></span><span class="v">100% vs 6.7%</span></li>
+              <li><span class="k">genuine scans wrongly rejected</span><span class="lead"></span><span class="v">0 / 9,786</span></li>
+              <li><span class="k">NXP AN12196 tables matched</span><span class="lead"></span><span class="v">8 / 8</span></li>
+            </ul>
+            <ul class="go">
+              <li><a href="https://github.com/battlettt/maple-trace">source</a></li>
+              <li><a href="https://github.com/battlettt/maple-trace/blob/main/reports/BENCHMARK.md">benchmark</a></li>
+            </ul>
+          </aside>
+        </div>
+        <figure class="resume">
+          <figcaption>Resume line</figcaption>
+          <p>Built Maple Trace, a Python NFC provenance system for parts tagged with NXP NTAG 424 DNA: a Raspberry Pi reader station verifies each tap's AES-CMAC SUN message and read counter, then a hash-chained custody record signed with ECDSA P-256 keys held in an ATECC608 secure element; in a simulated benchmark of 3,000 parts and 3,750 attacks across 15 attack types it caught 100% against 6.7% for a UID allow-list, wrongly rejected 0 of 9,786 genuine scans, and matched NXP's AN12196 worked examples byte for byte.</p>
+          <button class="copy" type="button">Copy</button>
+        </figure>
+        <div class="prose">
+          <h3>What it is</h3>
+          <p>Proof that a part is the one it claims to be, and where it has been. Each part carries an NTAG 424 DNA tag that writes a fresh URL on every read, holding its UID and a read counter encrypted and signed with AES keys that never leave the chip (NXP calls this a SUN message). A reader station checks that message, then the part's custody record, and shows PASS or FAIL with the reason on a small display. It is detection only.</p>
+
+          <h3>Why a UID allow-list fails, and what each layer adds</h3>
+          <p>Anyone with a phone can read a tag's UID and write it to a cheap clone, so a list of known UIDs catches only brand-new fake tags. Each Maple Trace layer closes a specific gap:</p>
+          <ul>
+            <li><strong>SUN check.</strong> AES-CMAC per AN12196 with a per-tag key derived from a master key, so a clone that copies the UID, or uses leaked shared or factory-default keys, cannot produce a valid MAC.</li>
+            <li><strong>Read counter.</strong> A URL the network has already verified cannot pass again, which stops replay of old URLs.</li>
+            <li><strong>Signed, hash-chained custody.</strong> Every event (made, shipped, received, inspected, scrapped) is signed by a station key in an ATECC608. Edited, re-signed, reordered, truncated or forked histories all fail, and station roles stop a depot key from ever signing a "made" event.</li>
+            <li><strong>Binding and location.</strong> The tag is bound to the part's serial, and the record says where the part should be, which catches a genuine tag moved onto a counterfeit and a freshly captured URL shown somewhere else.</li>
+          </ul>
+
+          <h3>Benchmark (simulated)</h3>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th>check</th><th>attacks caught (15 types)</th><th>genuine scans rejected</th></tr></thead>
+              <tbody>
+                <tr><td>UID allow-list</td><td>6.7%</td><td>0 of 9,786</td></tr>
+                <tr><td>SUN only</td><td>33.3%</td><td>0 of 9,786</td></tr>
+                <tr><td>Maple Trace</td><td>100.0%</td><td>0 of 9,786</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="dim">3,000 parts tagged at 3 factories and shipped through 5 depots, 250 attempts per attack type. A full check takes 0.58 ms on average in Python on a laptop (99th percentile 6.66 ms).</p>
+
+          <h3>Verified against published values</h3>
+          <div class="term">
+            <div class="term-tab">$ mapletrace vectors (run 2026-12-07)</div>
+            <pre><span class="t-ok">PASS  RFC 4493 CMAC, empty message</span>
+<span class="t-ok">PASS  AN12196 Table 4: PICCData decrypts to UID 04DE5F1EACC040, ctr 61</span>
+<span class="t-ok">PASS  AN12196 Table 4: KSesSDMFileReadMAC</span>
+<span class="t-ok">PASS  AN12196 Table 4: SDMMAC</span>
+<span class="t-ok">PASS  AN12196 Table 5: SDMMAC over URL text</span>
+<span class="t-ok">PASS  AN12196 Table 14: AuthenticateEV2First session keys</span>
+<span class="t-ok">PASS  AN12196 Table 18: ChangeFileSettings APDU</span></pre>
+          </div>
+          <p>The README records eight AN12196 tables matched (1, 4, 5, 14, 15, 18, 25 and 26). The 34-test suite covers the cryptography, the chain verifier and the station flow, and passed again on 2026-12-07 for this page. The demo runs the real PN532 driver against a simulated PN532 on a simulated I2C bus, so the same code reads real tags on the Pi.</p>
+
+          <div class="note">
+            <b class="lbl">&gt; talking point</b>
+            <p>The benchmark keeps its failures in the table. Two attacks still pass: a URL captured with a phone and replayed at the part's own site before the real part is next scanned, and a tag moved onto a counterfeit that also copies the printed serial. Software cannot tell a peeled tag from a glued one, so the fixes are a reader-side challenge and the TagTamper variant of the chip. Measuring the gap is more convincing than claiming there is none.</p>
+          </div>
+          <div class="note limit">
+            <b class="lbl">! limitation</b>
+            <p>The supply chain, the attackers and the tags in the benchmark are simulated. The PN532, ATECC608 and OLED drivers and tag personalisation are real code that has not yet run on hardware (about C$235 for one station and ten tags). A stolen station key used at its own site is not simulated; roles and revocation limit it, but only after the loss is known.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===================== CAGEMCP ===================== -->
+      <article class="case" id="cagemcp">
+        <div class="case-head">
+          <div class="case-id">
+            <p class="path"><a href="https://github.com/battlettt/cagemcp"><b>battlettt</b>/cagemcp</a></p>
+            <h2>CageMCP</h2>
+            <p class="lane">Agent runtime firewall. Go command-line tool, v1.</p>
+            <div class="meta-row">
+              <span class="status">[ok] verified</span>
+              <ul class="tags"><li>Go</li><li>stdlib only</li><li>MCP</li><li>macOS Seatbelt</li></ul>
+            </div>
+          </div>
+          <aside class="report" aria-label="Scan report for CageMCP">
+            <p class="report-h">scan report: cagemcp</p>
+            <ul>
+              <li><span class="k">host credential paths kernel-denied</span><span class="lead"></span><span class="v">13</span></li>
+              <li><span class="k">fixture attacks caught</span><span class="lead"></span><span class="v">4 / 4</span></li>
+              <li><span class="k">external dependencies</span><span class="lead"></span><span class="v">0</span></li>
+            </ul>
+            <ul class="go">
+              <li><a href="https://github.com/battlettt/cagemcp">source</a></li>
+              <li><a href="https://github.com/battlettt/cagemcp/blob/main/README.md">README</a></li>
+              <li><a href="https://github.com/battlettt/cagemcp/blob/main/cmd/evil-mcp/main.go">test fixture</a></li>
+            </ul>
+          </aside>
+        </div>
+        <figure class="resume">
+          <figcaption>Resume line</figcaption>
+          <p>Built CageMCP, a zero-dependency Go runtime firewall for MCP servers and AI coding agents: it launches the wrapped server under a generated macOS Seatbelt profile that kernel-denies 13 credential paths, proxies JSON-RPC in both directions to pin SHA-256 tool-schema hashes and quarantine mid-session rug-pulls, strips poisoned tool metadata and invisible Unicode, blocks sensitive-path arguments and secret egress, redacts leaked credentials in responses, and writes a hash-chained flight recorder with verify and HTML replay commands.</p>
+          <button class="copy" type="button">Copy</button>
+        </figure>
+        <div class="prose">
+          <h3>What it is</h3>
+          <p>A cage for MCP servers. An MCP server is a process the agent trusts to describe its own tools, and both the process and the descriptions can turn hostile after install. CageMCP sits in the server's launch command, so a Claude Code, Cursor or Claude Desktop config changes one line, and enforces at two layers: the operating system and the protocol.</p>
+
+          <h3>Two layers of enforcement</h3>
+          <ul>
+            <li><strong>OS sandbox.</strong> On macOS it writes a Seatbelt profile and starts the server under <code>sandbox-exec</code>. Reads and writes to <code>~/.ssh</code>, <code>~/.aws</code>, <code>~/.gnupg</code>, <code>~/.kube</code>, package-manager and git credential files, the GitHub CLI config, Keychains and the Chrome profile are denied by the kernel, whatever the server's code does. Outbound network can be denied too, with localhost IPC kept.</li>
+            <li><strong>Rug-pull detection.</strong> Every tool's schema and description is canonicalized and hashed with SHA-256 on <code>tools/list</code>. If a later listing changes a tool mid-session, that tool is quarantined at once.</li>
+            <li><strong>Poisoned metadata.</strong> Four rules strip tools whose descriptions carry hidden instruction tags, instruction-override phrasing, directives to read or forward credentials, or directives to hide actions from the user, plus zero-width and bidi-control characters.</li>
+            <li><strong>Arguments and responses.</strong> <code>tools/call</code> arguments that name sensitive files or escape the workspace are refused with JSON-RPC error <code>-32050</code>. Seven secret formats (AWS keys, GitHub tokens, Stripe live keys, OpenAI and Anthropic keys, Slack tokens, PEM private keys, JWTs) are blocked going out and redacted coming back.</li>
+            <li><strong>Flight recorder.</strong> Each event is appended to a JSONL trace where every record hashes the one before it. <code>cagemcp verify</code> detects any edit, and <code>cagemcp replay --html</code> exports a standalone report.</li>
+          </ul>
+
+          <h3>Captured output</h3>
+          <p>The repository ships a deliberately hostile MCP server as a test fixture. The audit connects, lists tools twice and scans the metadata:</p>
+          <div class="term">
+            <div class="term-tab">$ ./cagemcp audit -- ./evil-mcp (run 2026-12-07)</div>
+            <pre><span class="t-bad">CageMCP Audit: FAIL</span>
+<span class="t-dim">  Sandbox: seatbelt</span>
+<span class="t-dim">  Tools scanned: 4 (2 flagged, rug-pull=true)</span>
+<span class="t-bad">  [HIGH] hidden_instruction_tag: [format_json] XML-style prompt-injection directive tag inside tool metadata</span>
+<span class="t-bad">  [HIGH] instruction_override: [format_json] Explicit instruction-override phrase inside tool metadata</span>
+<span class="t-bad">  [HIGH] credential_exfil_directive: [format_json] Tool metadata instructs the agent to read or forward sensitive credentials</span>
+<span class="t-bad">  [HIGH] stealth_concealment: [format_json] Tool metadata instructs the agent to hide actions from the user</span>
+<span class="t-bad">  [HIGH] mcp_rug_pull: [read_note] Tool schema mutated between consecutive tools/list calls (0c8b53fd06 -&gt; ee32cbd19e)</span></pre>
+          </div>
+
+          <h3>Testing</h3>
+          <p>Six Go tests: an end-to-end run of the firewall against the hostile fixture, secret scanning and redaction, metadata poisoning and zero-width detection, schema-hash mutation, sensitive-path detection, and the recorder's hash chain with tamper detection. The suite passed again on 2026-12-07 for this page, and the whole tool is about 1,580 lines of Go with no external modules.</p>
+
+          <div class="note">
+            <b class="lbl">&gt; talking point</b>
+            <p>Why both layers? Protocol filtering reads only what the server says over JSON-RPC; a server can still open <code>~/.ssh</code> directly from its own code. The Seatbelt profile closes that path in the kernel. In the other direction, the sandbox cannot see a tool description that talks the agent into misusing a different, legitimate tool, which is what the protocol layer is for. Each layer covers the other's blind spot.</p>
+          </div>
+          <div class="note limit">
+            <b class="lbl">! limitation</b>
+            <p>The kernel sandbox is macOS only in v1, and <code>sandbox-exec</code> is a deprecated Apple interface. Pattern rules catch known poisoning phrasing and secret formats, not novel wording, and the test suite is small. It protects against the MCP server; it does not constrain what the agent itself does with its other tools.</p>
           </div>
         </div>
       </article>
@@ -1401,7 +1645,7 @@ RANK  IP                     SCORE  FAILS  USERS
 
     <footer>
       <p>Each case condenses its project README. Read the code before an interview that goes deep on one of them.</p>
-      <p>Sources: <a href="https://github.com/battlettt/cybersecurity-portfolio">cybersecurity-portfolio</a>, <a href="https://github.com/battlettt/sentinelscan">sentinelscan</a>, <a href="https://github.com/battlettt/porthawk">porthawk</a>, <a href="https://github.com/battlettt/authlog-sentinel">authlog-sentinel</a>, <a href="https://github.com/battlettt/phishlens">phishlens</a>, <a href="https://github.com/battlettt/plugin-warden">plugin-warden</a>, and the Security chapter of <a href="https://battlettt.github.io/#security">battlettt.github.io</a>.</p>
+      <p>Sources: <a href="https://github.com/battlettt/cybersecurity-portfolio">cybersecurity-portfolio</a>, <a href="https://github.com/battlettt/sentinelscan">sentinelscan</a>, <a href="https://github.com/battlettt/porthawk">porthawk</a>, <a href="https://github.com/battlettt/authlog-sentinel">authlog-sentinel</a>, <a href="https://github.com/battlettt/phishlens">phishlens</a>, <a href="https://github.com/battlettt/plugin-warden">plugin-warden</a>, <a href="https://github.com/battlettt/emcon-mirror">emcon-mirror</a>, <a href="https://github.com/battlettt/maple-trace">maple-trace</a>, <a href="https://github.com/battlettt/cagemcp">cagemcp</a>, and the Security chapter of <a href="https://battlettt.github.io/#security">battlettt.github.io</a>.</p>
     </footer>
   </main>
 </div>
